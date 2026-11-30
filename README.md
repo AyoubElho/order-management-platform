@@ -8,6 +8,7 @@ Architecture d'une application de gestion de commandes basée sur les microservi
 - [Inventory-Service : installation et API](inventory-service/README.md)
 - [Order-Service : installation et API](order-service/README.md)
 - [Gateway, Eureka et Config Service](technical-services/README.md)
+- [Analytics-Service : statistiques temps réel](analytics-service/README.md)
 
 ## Broker Kafka local
 

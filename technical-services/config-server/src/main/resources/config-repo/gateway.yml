@@ -34,3 +34,8 @@ spring:
               predicates:
                 - Path=/orders,/orders/**
                 - Method=POST,PATCH
+            - id: analytics-service
+              uri: lb://analytics-service
+              predicates:
+                - Path=/analytics,/analytics/**
+                - Method=GET,HEAD

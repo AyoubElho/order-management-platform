@@ -45,8 +45,9 @@ flowchart TB
     IQ --> IDB[(H2 Inventory)]
     OQ --> ODB[(H2 Order)]
 
-    KB --> A[Analytics - Kafka Streams]
-    A -->|Statistiques| G
+    KB -->|Événements de commandes| A[Analytics - Kafka Streams]
+    A -->|Statistiques par fenêtre| KB
+    G -->|Consultation des statistiques| A
 
     DISC[Eureka Discovery] -.-> G
     DISC -.-> Ecriture

@@ -4,6 +4,8 @@
 - **Eureka** (`8761`) enregistre les applications Command, Query et Gateway.
 - **Gateway** (`8080`) utilise Eureka pour router les requêtes : `GET` et `HEAD` vers Query ; les autres méthodes prises en charge vers Command.
 
+La route `GET /analytics/orders` dirige les consultations vers Analytics-Service lorsqu'il est démarré et enregistré dans Eureka.
+
 Spring Cloud `2025.0.0` est utilisé avec Spring Boot `3.5.5`. Config Service utilise le dépôt local contenu dans `config-server/src/main/resources/config-repo/`. Par défaut, ce dépôt est inclus dans le JAR : reconstruire le service après modification. Pour utiliser un dossier externe, démarrer Config Service avec `CONFIG_REPOSITORY=file:/chemin/absolu/` et fournir dans ce dossier les fichiers `application.yml` et `gateway.yml`.
 
 ## Lancement local
