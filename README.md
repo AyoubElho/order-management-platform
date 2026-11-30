@@ -9,6 +9,7 @@ Architecture d'une application de gestion de commandes basée sur les microservi
 - [Order-Service : installation et API](order-service/README.md)
 - [Gateway, Eureka et Config Service](technical-services/README.md)
 - [Analytics-Service : statistiques temps réel](analytics-service/README.md)
+- [Frontend React : installation et utilisation](frontend/README.md)
 
 ## Broker Kafka local
 

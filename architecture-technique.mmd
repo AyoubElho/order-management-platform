@@ -1,5 +1,5 @@
 flowchart TB
-    U[Utilisateur] --> F[Frontend Angular ou React]
+    U[Utilisateur] --> F[Frontend React]
     F -->|Authentification OIDC| K[Keycloak]
     F -->|Requêtes HTTP avec JWT| G[Spring Cloud Gateway]
 
