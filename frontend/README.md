@@ -4,7 +4,7 @@ L'interface permet de consulter et gérer les clients, catégories, produits et 
 
 ## Démarrage local
 
-Prérequis : Node.js 20.19+ ou 22.12+, npm, et les services du projet. Démarrer Kafka, Config Service, Eureka, la Gateway et les applications Command et Query en suivant les [instructions des services techniques](../technical-services/README.md). Démarrer également [Analytics-Service](../analytics-service/README.md) pour les statistiques.
+Prérequis : Node.js 20.19+ ou 22.12+, npm, et les services du projet. Démarrer [Keycloak et créer un compte](../security/README.md), puis Kafka, Config Service, Eureka, la Gateway et les applications Command et Query en suivant les [instructions des services techniques](../technical-services/README.md). Démarrer également [Analytics-Service](../analytics-service/README.md) pour les statistiques.
 
 Depuis ce dossier :
 
@@ -20,4 +20,4 @@ npm test
 npm run build
 ```
 
-L'authentification est prévue à la question 10. Le service de commandes vérifie la disponibilité du stock, mais ne le réserve pas et ne le décrémente pas automatiquement.
+La connexion utilise Keycloak avec Authorization Code et PKCE. Les variables `VITE_KEYCLOAK_URL`, `VITE_KEYCLOAK_REALM` et `VITE_KEYCLOAK_CLIENT_ID` permettent de modifier sa configuration au démarrage de Vite. Le service de commandes vérifie la disponibilité du stock, mais ne le réserve pas et ne le décrémente pas automatiquement.

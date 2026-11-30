@@ -31,10 +31,12 @@ Avec Eureka, Order-Service sélectionne une instance enregistrée de `customer-q
 
 ## API
 
+Ces exemples requièrent un jeton d'accès valide ; voir le [guide de sécurité](../security/README.md).
+
 Créer une commande en remplaçant les identifiants par ceux d'un client actif et d'un produit disponible :
 
 ```bash
-curl -X POST http://localhost:8085/orders -H 'Content-Type: application/json' \
+curl -X POST http://localhost:8085/orders -H "Authorization: Bearer $ACCESS_TOKEN" -H 'Content-Type: application/json' \
   -d '{"customerId":"ID_CLIENT","deliveryAddress":"Casablanca","lines":[{"productId":"ID_PRODUIT","quantity":2,"discount":10}]}'
 ```
 
@@ -42,6 +44,7 @@ La réponse contient l'identifiant de la commande. `discount` est un pourcentage
 
 ```bash
 curl -X PATCH http://localhost:8085/orders/ID_COMMANDE/status \
+  -H "Authorization: Bearer $ACCESS_TOKEN" \
   -H 'Content-Type: application/json' -d '{"status":"ACTIVEE"}'
 ```
 
@@ -55,4 +58,4 @@ Le parcours est `CREEE` → `ACTIVEE` → `EN_PREPARATION` → `EXPEDIEE` → `L
 
 À la création, la disponibilité et la quantité sont vérifiées dans la projection Inventory, mais le stock n'est ni réservé ni décrémenté. Des commandes concurrentes peuvent donc dépasser le stock disponible ; une réservation atomique avec compensation est nécessaire pour la vente réelle. Les remises sont fournies par le client et nécessitent une politique d'autorisation avant utilisation réelle.
 
-Tester avec `mvn -f order-service/pom.xml test`. Les API écoutent uniquement sur la machine locale par défaut et ne sont pas encore authentifiées ; la sécurité fait l'objet de la question 10.
+Tester avec `mvn -f order-service/pom.xml test`. Les API écoutent uniquement sur la machine locale par défaut et vérifient les jetons JWT.

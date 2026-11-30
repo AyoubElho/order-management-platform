@@ -29,17 +29,19 @@ Les fichiers H2 sont dans `inventory-service/data/`, relativement au répertoire
 
 ## API
 
+Ces exemples requièrent un jeton d'accès valide ; voir le [guide de sécurité](../security/README.md).
+
 Créer une catégorie :
 
 ```bash
-curl -X POST http://localhost:8083/categories -H 'Content-Type: application/json' \
+curl -X POST http://localhost:8083/categories -H "Authorization: Bearer $ACCESS_TOKEN" -H 'Content-Type: application/json' \
   -d '{"name":"Informatique","description":"Matériel informatique"}'
 ```
 
 La réponse contient l'identifiant de la catégorie. Utiliser cet identifiant pour créer un produit :
 
 ```bash
-curl -X POST http://localhost:8083/products -H 'Content-Type: application/json' \
+curl -X POST http://localhost:8083/products -H "Authorization: Bearer $ACCESS_TOKEN" -H 'Content-Type: application/json' \
   -d '{"name":"Laptop","categoryId":"REMPLACER_PAR_ID","price":8500.00,"quantity":10,"status":"DISPONIBLE"}'
 ```
 
@@ -53,4 +55,4 @@ Le prix et la quantité doivent être positifs ou nuls. Les états possibles son
 | GET | `http://localhost:8084/categories` ou `/categories/{id}` | Consulter les catégories |
 | GET | `http://localhost:8084/products` ou `/products/{id}` | Consulter les produits actifs |
 
-Tester avec `mvn -f inventory-service/pom.xml test`. Les API écoutent uniquement sur la machine locale par défaut et ne sont pas encore authentifiées ; la sécurité fait l'objet de la question 10.
+Tester avec `mvn -f inventory-service/pom.xml test`. Les API écoutent uniquement sur la machine locale par défaut et vérifient les jetons JWT.

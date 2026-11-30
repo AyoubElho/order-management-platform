@@ -7,12 +7,15 @@ import urllib.request
 import uuid
 
 BASE = os.environ.get("GATEWAY_URL", "http://localhost:8080")
+TOKEN = os.environ.get("ACCESS_TOKEN")
+if not TOKEN:
+    raise SystemExit("Set ACCESS_TOKEN to a valid order-api access token before running this test.")
 
 
 def request(method, path, body=None):
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(BASE + path, data=data, method=method,
-                                 headers={"Content-Type": "application/json"})
+                                 headers={"Content-Type": "application/json", "Authorization": f"Bearer {TOKEN}"})
     try:
         with urllib.request.urlopen(req, timeout=10) as response:
             raw = response.read()

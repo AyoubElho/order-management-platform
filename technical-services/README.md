@@ -39,13 +39,13 @@ La propagation des enregistrements Eureka et leur prise en compte par la Gateway
 
 ## Tester la Gateway
 
-Une fois les six applications enregistrées dans Eureka :
+Une fois les six applications enregistrées dans Eureka, utiliser un [jeton d'accès valide](../security/README.md) :
 
 ```bash
-curl http://localhost:8080/customers
-curl http://localhost:8080/categories
-curl http://localhost:8080/products
-curl http://localhost:8080/orders
+curl -H "Authorization: Bearer $ACCESS_TOKEN" http://localhost:8080/customers
+curl -H "Authorization: Bearer $ACCESS_TOKEN" http://localhost:8080/categories
+curl -H "Authorization: Bearer $ACCESS_TOKEN" http://localhost:8080/products
+curl -H "Authorization: Bearer $ACCESS_TOKEN" http://localhost:8080/orders
 ```
 
 Pour tester les écritures et lectures ensemble :
@@ -54,6 +54,6 @@ Pour tester les écritures et lectures ensemble :
 python3 technical-services/tests/smoke.py
 ```
 
-Ce test crée un client, une catégorie, un produit et une commande activée dans les bases utilisées par les services ; il ne supprime pas ces données. Une autre adresse de Gateway peut être indiquée avec `GATEWAY_URL`.
+Ce test utilise la variable `ACCESS_TOKEN` et crée un client, une catégorie, un produit et une commande activée dans les bases utilisées par les services ; il ne supprime pas ces données. Une autre adresse de Gateway peut être indiquée avec `GATEWAY_URL`.
 
-Les services écoutent localement et ne sont pas encore authentifiés ; la sécurité fait l'objet de la question 10. Les fichiers H2 et les paramètres réseau doivent être adaptés au déploiement en conteneurs de la question 11.
+Les API métier et la Gateway vérifient les jetons. Eureka et Config Service ne sont pas authentifiés et doivent rester sur un réseau privé ; les fichiers H2 et les paramètres réseau doivent être adaptés au déploiement en conteneurs de la question 11.

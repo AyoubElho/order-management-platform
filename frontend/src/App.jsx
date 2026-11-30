@@ -4,6 +4,7 @@ import { Modal } from './components.jsx'
 import { CategoryForm, CustomerForm, OrderForm, ProductForm } from './forms.jsx'
 import { Activity, Catalog, Customers, OrderDetails, Orders, Overview } from './pages.jsx'
 import { request } from './api.js'
+import { auth } from './auth.js'
 import { nextActionLabels, shortId, time } from './utils.js'
 
 const endpoints = { customers: '/customers', categories: '/categories', products: '/products', orders: '/orders', analytics: '/analytics/orders' }
@@ -104,6 +105,7 @@ export default function App() {
   }
   const liveOrder = modal?.kind === 'orderDetails' ? (data.orders || []).find((o) => o.id === modal.item.id) || modal.item : null
   const failed = Object.keys(errors)
+  const sessionProblem = Object.values(errors).some((message) => message.toLowerCase().includes('session'))
   const pageName = pages.find((item) => item.id === page)?.label || 'Vue d’ensemble'
   const pageProps = { data, errors, go, open, remove, search, setSearch, loading }
   const missingKey = page === 'orders' ? 'orders' : page === 'customers' ? 'customers' : page === 'catalog' ? 'products' : page === 'activity' ? 'analytics' : null
@@ -113,12 +115,12 @@ export default function App() {
       <div className="brand"><span className="brand-mark"><Boxes size={19} strokeWidth={1.7} /></span><span><strong>Order Management</strong><small>Espace opérations</small></span><button className="mobile-close" type="button" aria-label="Fermer le menu" onClick={() => setMenuOpen(false)}><X size={19} /></button></div>
       <div className="sidebar-label">Espace de travail</div>
       <nav aria-label="Navigation principale" className="navigation">{pages.map(({ id, label, icon: Icon }) => <button type="button" key={id} className={`nav-item ${page === id ? 'active' : ''}`} onClick={() => go(id)} aria-current={page === id ? 'page' : undefined}><Icon size={17} strokeWidth={1.6} /><span>{label}</span>{page === id && <span className="nav-active-mark" />}</button>)}</nav>
-      <div className="sidebar-bottom"><div className="sidebar-divider" /><div className="workspace-note"><span className="workspace-icon"><CircleHelp size={16} /></span><div><strong>Besoin d’un repère ?</strong><p>Les données se synchronisent automatiquement</p></div></div><div className="sidebar-meta"><span>Order Management Platform</span><span>01 / Opérations</span></div></div>
+      <div className="sidebar-bottom"><div className="sidebar-divider" /><div className="workspace-note"><span className="workspace-icon"><CircleHelp size={16} /></span><div><strong>Besoin d’un repère ?</strong><p>Les données se synchronisent automatiquement</p></div></div><div className="sidebar-meta"><span>{auth.tokenParsed?.preferred_username || 'Compte connecté'}</span><button className="logout-button" type="button" onClick={() => auth.logout({ redirectUri: window.location.origin + '/' })}>Se déconnecter</button></div></div>
     </aside>
     {menuOpen && <button className="mobile-scrim" type="button" aria-label="Fermer le menu" onClick={() => setMenuOpen(false)} />}
     <div className="main-shell"><header className="topbar"><div className="topbar-left"><button className="mobile-menu" type="button" aria-label="Ouvrir le menu" onClick={() => setMenuOpen(true)}><Menu size={20} /></button><span className="topbar-location">Espace opérations</span><span className="topbar-separator">/</span><strong>{pageName}</strong></div><div className="topbar-right"><span className={`connection ${failed.length ? 'connection-warning' : ''}`}><span />{loading ? 'Connexion…' : failed.length === Object.keys(endpoints).length ? 'Connexion indisponible' : failed.length ? 'Connexion partielle' : 'Données disponibles'}</span><button className="refresh-button" type="button" onClick={refresh} aria-label="Actualiser les données" title="Actualiser"><RefreshCw size={16} strokeWidth={1.6} /></button></div></header>
       <main className="main-content"><div className="content-wrap">
-        {failed.length > 0 && <div className="connection-banner" role="status"><strong>Certains services sont indisponibles</strong><span>{failed.map((key) => resourceLabels[key]).join(', ')} · Vérifiez la Gateway et les services concernés{syncedAt ? ' ; les dernières données reçues peuvent rester affichées' : ''}</span><button type="button" onClick={refresh}>Réessayer</button></div>}
+        {failed.length > 0 && <div className="connection-banner" role="status"><strong>{sessionProblem ? 'Session expirée' : 'Certains services sont indisponibles'}</strong><span>{sessionProblem ? 'Reconnectez-vous pour continuer.' : `${failed.map((key) => resourceLabels[key]).join(', ')} · Vérifiez la Gateway et les services concernés${syncedAt ? ' ; les dernières données reçues peuvent rester affichées' : ''}`}</span><button type="button" onClick={sessionProblem ? () => auth.login() : refresh}>{sessionProblem ? 'Se reconnecter' : 'Réessayer'}</button></div>}
         {missingKey && data[missingKey] === null ? <div className="unavailable panel"><strong>{loading ? 'Chargement des données' : 'Données indisponibles'}</strong><p>{loading ? 'Connexion aux services en cours' : 'Vérifiez la Gateway et le service concerné, puis réessayez'}</p>{!loading && <button type="button" className="button button-secondary" onClick={refresh}>Réessayer</button>}</div> : <>
           {page === 'overview' && <Overview {...pageProps} />}
           {page === 'orders' && <Orders {...pageProps} />}

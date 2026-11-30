@@ -4,7 +4,10 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.client.ServiceInstance;
 import org.springframework.cloud.client.loadbalancer.LoadBalancerClient;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
@@ -60,7 +63,11 @@ class OrderReferences {
 
     private RestClient client(String service, String fallbackUrl) {
         ServiceInstance instance = loadBalancer.choose(service);
-        return builder.clone().baseUrl(instance == null ? fallbackUrl : instance.getUri().toString()).build();
+        RestClient.Builder client = builder.clone().baseUrl(instance == null ? fallbackUrl : instance.getUri().toString());
+        if (SecurityContextHolder.getContext().getAuthentication() instanceof JwtAuthenticationToken authentication) {
+            client.defaultHeader(HttpHeaders.AUTHORIZATION, "Bearer " + authentication.getToken().getTokenValue());
+        }
+        return client.build();
     }
 
     record Product(BigDecimal price, Integer quantity, String status) { }

@@ -31,10 +31,13 @@ Le passage de MySQL à H2 ne migre pas les données MySQL existantes. Un nouveau
 
 ## API
 
+Ces exemples requièrent un jeton d'accès valide ; voir le [guide de sécurité](../security/README.md).
+
 Créer un client :
 
 ```bash
 curl -X POST http://localhost:8081/customers \
+  -H "Authorization: Bearer $ACCESS_TOKEN" \
   -H 'Content-Type: application/json' \
   -d '{"name":"Alice","address":"Casablanca","email":"alice@example.com","phone":"0612345678"}'
 ```
@@ -50,4 +53,4 @@ La réponse contient l'identifiant du client. Utiliser ensuite :
 
 Tester les agrégats et la projection avec `mvn -f customer-service/pom.xml test`.
 
-Les API écoutent uniquement sur la machine locale par défaut et ne sont pas encore authentifiées ; la sécurité fait l'objet de la question 10. Pour un déploiement en conteneurs, l'adresse d'écoute peut être modifiée avec `SERVER_ADDRESS`. Une reconstruction complète de la projection nécessite de conserver ou republier tous les événements utiles, car la rétention Kafka est limitée.
+Les API écoutent uniquement sur la machine locale par défaut et vérifient les jetons JWT. Pour un déploiement en conteneurs, l'adresse d'écoute peut être modifiée avec `SERVER_ADDRESS`. Une reconstruction complète de la projection nécessite de conserver ou republier tous les événements utiles, car la rétention Kafka est limitée.

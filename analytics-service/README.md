@@ -20,7 +20,7 @@ Le service s'enregistre dans Eureka si celui-ci est disponible. Si Config Servic
 | `http://localhost:8087/analytics/orders` | Statistiques directement depuis Analytics-Service |
 | `http://localhost:8080/analytics/orders` | Même API via la Gateway |
 
-L'API retourne `[]` si aucune fenêtre ne contient de commande activée et `503` si le store Kafka Streams n'est pas encore prêt. Exemple :
+L'API requiert un [jeton d'accès](../security/README.md). Elle retourne `[]` si aucune fenêtre ne contient de commande activée et `503` si le store Kafka Streams n'est pas encore prêt. Exemple :
 
 ```json
 [
@@ -42,7 +42,7 @@ Les mises à jour d'une même fenêtre ont la même clé Kafka, correspondant à
 
 Les fenêtres sont alignées sur l'époque Unix et utilisent l'horodatage du message Kafka, normalement celui de sa publication. Si la publication depuis Order-Service est retardée, cette heure peut différer de l'heure réelle d'activation. Une fenêtre accepte les événements en retard pendant 5 secondes de temps de flux ; les événements arrivant au-delà sont ignorés. Les résultats sont conservés pendant 24 heures et seules les fenêtres contenant des événements apparaissent dans l'API.
 
-La déduplication conserve les identifiants des commandes activées sans limite de durée. L'API interroge uniquement l'état local : cette version est prévue pour une seule instance Analytics-Service. Elle est destinée au développement local et n'est pas encore authentifiée.
+La déduplication conserve les identifiants des commandes activées sans limite de durée. L'API interroge uniquement l'état local : cette version est prévue pour une seule instance Analytics-Service. Elle est destinée au développement local et vérifie les jetons JWT.
 
 Les variables `KAFKA_BOOTSTRAP_SERVERS`, `ORDER_EVENTS_TOPIC`, `ANALYTICS_OUTPUT_TOPIC`, `ANALYTICS_APP_ID` et `ANALYTICS_STATE_DIR` permettent de modifier les paramètres. Par défaut, les fichiers locaux sont dans `analytics-service/data/kafka-streams/` relativement au répertoire de lancement.
 

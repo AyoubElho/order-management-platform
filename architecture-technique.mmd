@@ -2,6 +2,7 @@ flowchart TB
     U[Utilisateur] --> F[Frontend React]
     F -->|Authentification OIDC| K[Keycloak]
     F -->|Requêtes HTTP avec JWT| G[Spring Cloud Gateway]
+    G -.->|Clés publiques JWT| K
 
     G --> CC[Customer Command]
     G --> CQ[Customer Query]
@@ -38,8 +39,8 @@ flowchart TB
     KB -->|Événements| CQ
     KB -->|Événements| IQ
     KB -->|Événements| OQ
-    OC -->|Vérification du client| CQ
-    OC -->|Vérification des produits| IQ
+    OC -->|Vérification du client avec JWT| CQ
+    OC -->|Vérification des produits avec JWT| IQ
 
     CQ --> CDB[(H2 Customer)]
     IQ --> IDB[(H2 Inventory)]

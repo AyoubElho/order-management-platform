@@ -10,6 +10,7 @@ Architecture d'une application de gestion de commandes basée sur les microservi
 - [Gateway, Eureka et Config Service](technical-services/README.md)
 - [Analytics-Service : statistiques temps réel](analytics-service/README.md)
 - [Frontend React : installation et utilisation](frontend/README.md)
+- [Sécurité : Keycloak, OAuth2/OIDC et JWT](security/README.md)
 
 ## Broker Kafka local
 
