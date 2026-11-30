@@ -1,0 +1,62 @@
+classDiagram
+    class Client {
+        +UUID id
+        +String nom
+        +String adresse
+        +String email
+        +String telephone
+    }
+
+    class Categorie {
+        +UUID id
+        +String nom
+        +String description
+    }
+
+    class Produit {
+        +UUID id
+        +String nom
+        +BigDecimal prix
+        +int quantiteStock
+        +EtatProduit etat
+    }
+
+    class Commande {
+        +UUID id
+        +LocalDateTime dateCommande
+        +LocalDateTime dateLivraison
+        +String adresseLivraison
+        +StatutCommande statut
+    }
+
+    class LigneCommande {
+        +UUID id
+        +int quantite
+        +BigDecimal prixUnitaire
+        +BigDecimal remise
+    }
+
+    class EtatProduit {
+        <<enumeration>>
+        DISPONIBLE
+        RUPTURE
+        PRODUCTION
+        ABANDON
+    }
+
+    class StatutCommande {
+        <<enumeration>>
+        CREEE
+        ACTIVEE
+        ABANDONNEE
+        EN_PREPARATION
+        EXPEDIEE
+        LIVREE
+    }
+
+    Client "1" -- "0..*" Commande : passe
+    Categorie "1" -- "0..*" Produit : contient
+    Commande "1" *-- "1..*" LigneCommande : contient
+    Produit "1" -- "0..*" LigneCommande : concerne
+    Produit --> EtatProduit
+    Commande --> StatutCommande

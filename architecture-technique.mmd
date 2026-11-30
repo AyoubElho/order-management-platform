@@ -1,0 +1,40 @@
+flowchart TB
+    U[Utilisateur] --> F[Frontend Angular ou React]
+    F -->|Authentification OIDC| K[Keycloak]
+    F -->|Requêtes HTTP avec JWT| G[Spring Cloud Gateway]
+
+    G --> CC[Customer Command]
+    G --> CQ[Customer Query]
+    G --> IC[Inventory Command]
+    G --> IQ[Inventory Query]
+    G --> OC[Order Command]
+    G --> OQ[Order Query]
+
+    subgraph Ecriture["Traitement des commandes"]
+        CC
+        IC
+        OC
+    end
+
+    subgraph Axon["AXON Server"]
+        ES[(Event Store)]
+    end
+
+    CC -->|Événements| ES
+    IC -->|Événements| ES
+    OC -->|Événements| ES
+
+    ES -->|Lecture des événements| CQ
+    ES -->|Lecture des événements| IQ
+    ES -->|Lecture des événements| OQ
+
+    CQ --> CDB[(MySQL Customer)]
+    IQ --> IDB[(MySQL Inventory)]
+    OQ --> ODB[(MySQL Order)]
+
+    ES -->|Publication via un composant d'intégration| KB[Kafka Broker]
+    KB --> A[Analytics - Kafka Streams]
+    A -->|Statistiques| G
+
+    DISC[Eureka Discovery] -.-> G
+    CONF[Spring Cloud Config] -.-> Ecriture
