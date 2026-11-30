@@ -6,6 +6,7 @@ Architecture d'une application de gestion de commandes basée sur les microservi
 - [Diagramme de classes métier](diagramme-classes.mmd)
 - [Customer-Service : installation et API](customer-service/README.md)
 - [Inventory-Service : installation et API](inventory-service/README.md)
+- [Order-Service : installation et API](order-service/README.md)
 
 ## Broker Kafka local
 
