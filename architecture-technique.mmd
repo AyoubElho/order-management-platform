@@ -16,23 +16,27 @@ flowchart TB
         OC
     end
 
-    subgraph Axon["AXON Server"]
-        ES[(Event Store)]
+    subgraph Axon["Axon Framework"]
+        CES[(H2 événements Customer)]
+        IES[(H2 événements Inventory)]
+        OES[(H2 événements Order)]
     end
 
-    CC -->|Événements| ES
-    IC -->|Événements| ES
-    OC -->|Événements| ES
+    CC -->|Événements| CES
+    IC -->|Événements| IES
+    OC -->|Événements| OES
 
-    ES -->|Lecture des événements| CQ
-    ES -->|Lecture des événements| IQ
-    ES -->|Lecture des événements| OQ
+    CES -->|Publication| KB[Kafka Broker]
+    IES -->|Publication| KB
+    OES -->|Publication| KB
+    KB -->|Événements| CQ
+    KB -->|Événements| IQ
+    KB -->|Événements| OQ
 
-    CQ --> CDB[(MySQL Customer)]
-    IQ --> IDB[(MySQL Inventory)]
-    OQ --> ODB[(MySQL Order)]
+    CQ --> CDB[(H2 Customer)]
+    IQ --> IDB[(H2 Inventory)]
+    OQ --> ODB[(H2 Order)]
 
-    ES -->|Publication via un composant d'intégration| KB[Kafka Broker]
     KB --> A[Analytics - Kafka Streams]
     A -->|Statistiques| G
 
