@@ -27,6 +27,8 @@ java -jar order-service/query/target/order-query-1.0-SNAPSHOT.jar
 
 Les bases H2 persistantes sont dans `order-service/data/`, relativement au répertoire de lancement. `ORDER_COMMAND_DB_URL`, `ORDER_QUERY_DB_URL`, `CUSTOMER_QUERY_URL`, `INVENTORY_QUERY_URL` et `KAFKA_BOOTSTRAP_SERVERS` permettent de changer les connexions. Les deux applications doivent utiliser le même `ORDER_EVENTS_TOPIC` ; pour reconstruire une projection, utiliser un nouveau `ORDER_QUERY_GROUP_ID` et conserver tous les événements nécessaires dans Kafka.
 
+Avec Eureka, Order-Service sélectionne une instance enregistrée de `customer-query` et `inventory-query`. Si aucune instance n'est connue, il utilise les adresses configurées `CUSTOMER_QUERY_URL` et `INVENTORY_QUERY_URL` pour le développement local.
+
 ## API
 
 Créer une commande en remplaçant les identifiants par ceux d'un client actif et d'un produit disponible :

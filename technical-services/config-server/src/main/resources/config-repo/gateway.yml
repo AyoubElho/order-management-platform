@@ -1,0 +1,36 @@
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: customer-query
+              uri: lb://customer-query
+              predicates:
+                - Path=/customers,/customers/**
+                - Method=GET,HEAD
+            - id: customer-command
+              uri: lb://customer-command
+              predicates:
+                - Path=/customers,/customers/**
+                - Method=POST,PUT,DELETE
+            - id: inventory-query
+              uri: lb://inventory-query
+              predicates:
+                - Path=/products,/products/**,/categories,/categories/**
+                - Method=GET,HEAD
+            - id: inventory-command
+              uri: lb://inventory-command
+              predicates:
+                - Path=/products,/products/**,/categories,/categories/**
+                - Method=POST,PUT,DELETE
+            - id: order-query
+              uri: lb://order-query
+              predicates:
+                - Path=/orders,/orders/**
+                - Method=GET,HEAD
+            - id: order-command
+              uri: lb://order-command
+              predicates:
+                - Path=/orders,/orders/**
+                - Method=POST,PATCH
